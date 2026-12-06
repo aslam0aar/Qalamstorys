@@ -209,6 +209,7 @@ textarea.area { width: 100%; margin-top: 10px; min-height: 150px; padding: 16px;
 .amt input { width: 84px; height: 44px; text-align: center; border-radius: 22px; border: 1px solid var(--border); background: var(--surface); font-size: 16px; font-weight: 700; }
 .amt .iconbtn { font-size: 20px; font-weight: 600; }
 .selectwrap select { appearance: none; -webkit-appearance: none; height: 44px; padding: 0 40px 0 16px; border-radius: 22px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 600; max-width: 62vw; }
+.sortwrap select { font-weight: 500; color: var(--ink-2); max-width: 36vw; }
 .selectwrap::after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
 .topics { display: flex; gap: 8px; overflow-x: auto; margin: 16px calc(-1 * max(20px, env(safe-area-inset-left, 0px))) 0; padding: 0 20px 4px; scrollbar-width: none; }
 .topics::-webkit-scrollbar { display: none; }
@@ -1137,7 +1138,9 @@ BLOGS.sort((a, b) => b.added - a.added); // newest first; give new decks a highe
 const BLOG_TOPICS = [...new Set(BLOGS.map(b => b.topic))].sort();
 function Blogs({ go, open }) {
   const [topic, setTopic] = useStored("blog-topic", "All");
-  const list = BLOGS.filter(b => topic === "All" || b.topic === topic);
+  const [sort, setSort] = useStored("blog-sort", "new");
+  const SORTS = { new: (a, b) => b.added - a.added, old: (a, b) => a.added - b.added, az: (a, b) => a.title.localeCompare(b.title, undefined, { numeric: true }) };
+  const list = BLOGS.filter(b => topic === "All" || b.topic === topic).sort(SORTS[sort] || SORTS.new);
   return html`<main class="screen">
     <${Brand} />
     <p class="eyebrow">Card decks · by @explainit.simply</p>
@@ -1146,7 +1149,10 @@ function Blogs({ go, open }) {
       <label class="selectwrap"><span class="sr" style=${{ position: "absolute", left: -9999 }}>Topic</span>
         <select value=${BLOG_TOPICS.includes(topic) ? topic : "All"} onChange=${e => setTopic(e.target.value)}>
           <option value="All">All topics</option>${BLOG_TOPICS.map(t => html`<option key=${t} value=${t}>${t}</option>`)}</select></label>
-      <span class="small muted">Newest first · ${list.length}</span></div>
+      <label class="selectwrap sortwrap"><span class="sr" style=${{ position: "absolute", left: -9999 }}>Sort</span>
+        <select value=${SORTS[sort] ? sort : "new"} onChange=${e => setSort(e.target.value)}>
+          <option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A–Z</option></select></label></div>
+    <p class="small muted" style=${{ marginTop: 10 }}>${list.length} decks</p>
     <div class="tasks" style=${{ marginTop: 14 }}>${list.map(b => html`
       <button key=${b.id} class="blog" onClick=${() => open(b.id)}>
         <img src=${b.cards[0]} alt="" loading="lazy" />
