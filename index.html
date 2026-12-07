@@ -244,6 +244,7 @@ textarea.area { width: 100%; margin-top: 10px; min-height: 150px; padding: 16px;
 .prose { padding: 20px; margin-top: 10px; font-size: 16px; line-height: 1.6; }
 .prose h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; margin: 20px 0 6px; }
 .prose p { margin: 0 0 12px; } .prose ul { margin: 0 0 12px; padding-left: 20px; }
+.cta.readblog { margin-top: 24px; }
 .prose hr { border: 0; border-top: 1px solid var(--border); margin: 18px 0; }
 .theme-row { margin: 20px 0 8px; display: flex; justify-content: center; }
 @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -1161,7 +1162,7 @@ function Blogs({ go, open }) {
     <div class="foot"><${Tabs} tab="blogs" go=${go} /></div>
   </main>`;
 }
-function BlogPost({ id, back, toJournal, toPages, hasPage, go }) {
+function BlogPost({ id, back, toJournal, toPages, hasPage, go, readBlog }) {
   const b = BLOGS.find(x => x.id === id) || BLOGS[0];
   const [i, setI] = useState(0);
   const track = useRef(null);
@@ -1173,7 +1174,6 @@ function BlogPost({ id, back, toJournal, toPages, hasPage, go }) {
     <p class="eyebrow" style=${{ marginTop: 20 }}>${b.topic}</p>
     <h1>${b.title}</h1>
     ${b.sub && html`<p class="lede">${b.sub}</p>`}
-    ${substackUrl(b.id) && html`<a class="cta ghost" style=${{ marginTop: 14, height: 44, fontSize: 15 }} href=${substackUrl(b.id)} target="_blank" rel="noopener">Read the long article on Substack ↗</a>`}
     <div class="deck"><div class="deck-track" ref=${track} onScroll=${onScroll} aria-label="Card deck, swipe or use the arrows">${b.cards.map((c, k) => html`<img key=${c} src=${c} alt=${"Card " + (k + 1) + " of " + b.cards.length} loading=${k ? "lazy" : "eager"} />`)}</div>
       <span class="deck-count">${i + 1}/${b.cards.length}</span>
       ${i > 0 && html`<button class="deck-arrow prev" onClick=${() => goTo(i - 1)} aria-label="Previous card">${I.back}</button>`}
@@ -1184,12 +1184,29 @@ function BlogPost({ id, back, toJournal, toPages, hasPage, go }) {
       <p class="small muted" style=${{ margin: "4px 0 0" }}>Tap a step to add it to your journal.</p>
       <ul class="planlist">${b.plan.items.map((t, k) => html`<li key=${k}><button class="planstep" onClick=${() => toJournal(b, t.replace(/<[^>]+>/g, ""))} aria-label=${"Add to journal: " + t.replace(/<[^>]+>/g, "")}>
         <span dangerouslySetInnerHTML=${{ __html: t }}></span><span class="jl" aria-hidden="true">${I.book}</span></button></li>`)}</ul>`}
-    ${b.article && b.article.html && html`<h2 style=${{ marginTop: 24 }}>Read the full blog</h2>
-      <div class="card prose" dangerouslySetInnerHTML=${{ __html: b.article.html }}></div>`}
+    ${substackUrl(b.id) ? html`<a class="cta ghost readblog" href=${substackUrl(b.id)} target="_blank" rel="noopener">Read the full blog on Substack ↗</a>`
+      : b.article && b.article.html && html`<a class="cta ghost readblog" href=${"#read/" + b.id} onClick=${e => { e.preventDefault(); readBlog(b.id); }}>${I.book}Read the full blog</a>`}
     ${b.close && html`<p class="lede" style=${{ marginTop: 18 }}>${b.close}</p>`}
     ${b.safety && html`<p class="small muted" style=${{ marginTop: 10 }}>${b.safety}</p>`}
     <div class="grow"></div>
     <div class="foot"><div class="cta-wrap"><button class="cta ghost" onClick=${() => toPages(b)}>${hasPage(b.id) ? "Open my notes page" : "Save to Pages"}</button><button class="cta" onClick=${() => toJournal(b, "")}>${I.book}Write about this in my journal</button></div><${Tabs} tab="blogs" go=${go} /></div>
+  </main>`;
+}
+/* Full blog on its own page (URL #read/<deck-id>). Decks with a Substack link open Substack instead. */
+const readHashId = () => { const m = /^#read\/(.+)$/.exec(location.hash); const id = m && decodeURIComponent(m[1]); return id && BLOGS.some(b => b.id === id) ? id : null; };
+function BlogArticle({ id, back, go }) {
+  const b = BLOGS.find(x => x.id === id) || BLOGS[0];
+  const a = b.article || {};
+  return html`<main class="screen">
+    <${Brand} />
+    <div class="row-between"><button class="round iconbtn" onClick=${back} aria-label="Back to the deck">${I.back}</button><span></span></div>
+    <p class="eyebrow" style=${{ marginTop: 20 }}>${b.topic}${a.sub ? " · " + a.sub : ""}</p>
+    <h1>${a.title || b.title}</h1>
+    ${b.sub && html`<p class="lede">${b.sub}</p>`}
+    <article class="card prose" dangerouslySetInnerHTML=${{ __html: a.html || "" }}></article>
+    <button class="cta ghost readblog" onClick=${back}>${I.back}Back to the cards</button>
+    <div class="grow"></div>
+    <div class="foot"><${Tabs} tab="blogs" go=${go} /></div>
   </main>`;
 }
 
@@ -1538,7 +1555,7 @@ function Tabs({ tab, go }) {
 /* ---------- App ---------- */
 function App() {
   const [profile, setProfile] = useStored("profile", null);
-  const [view, setView] = useState(() => store.get(P + "profile", null) ? (/[?&]circle=/.test(location.search) ? "circle" : store.get(P + "tab", "today")) : "onboarding");
+  const [view, setView] = useState(() => store.get(P + "profile", null) ? (/[?&]circle=/.test(location.search) ? "circle" : readHashId() ? "article" : store.get(P + "tab", "today")) : "onboarding");
   const [log, setLog] = useStored("log", {});
   const [rest] = useStored("rest", []);
   const [journal, setJournal] = useStored("journal", []);
@@ -1546,7 +1563,12 @@ function App() {
   const [focus, setFocus] = useState(null);
   const [doneInfo, setDoneInfo] = useState(null);
   const [editing, setEditing] = useState(null);
-  const [blogId, setBlogId] = useState(null);
+  const [blogId, setBlogId] = useState(() => readHashId());
+  const readPushed = useRef(false);
+  const readBlog = id => { setBlogId(id); history.pushState(null, "", "#read/" + encodeURIComponent(id)); readPushed.current = true; setView("article"); window.scrollTo(0, 0); };
+  const closeArticle = () => { if (readPushed.current) { readPushed.current = false; history.back(); } else { history.replaceState(null, "", location.pathname + location.search); setView("blog"); window.scrollTo(0, 0); } };
+  useEffect(() => { const on = () => { const id = readHashId(); if (id) { setBlogId(id); setView("article"); } else { readPushed.current = false; setView(v => v === "article" ? "blog" : v); } window.scrollTo(0, 0); };
+    window.addEventListener("popstate", on); return () => window.removeEventListener("popstate", on); }, []);
   const [draft, setDraft] = useState(null);
   const [pages, setPagesRaw] = useStored("pages", []);
   const [pageSync, pagesChanged] = usePageSync(setPagesRaw);
@@ -1592,7 +1614,8 @@ function App() {
     pagesUI=${html`<${PagesHome} pages=${pages} setPages=${setPages} openPage=${openPage} sync=${pageSync} trashView=${trashView} setTrashView=${setTrashView} toast=${toast} />`}
     newPageCta=${html`<button class="cta" onClick=${() => setTplOpen(true)}>＋ New page</button>`} />
     ${tplOpen && html`<${TemplateSheet} close=${() => setTplOpen(false)} pick=${t => { const np = newPage(null, t); setPages(all => [...all, np]); setTplOpen(false); openPage(np.id); }} />`}${toastEl}</${React.Fragment}>`;
-  if (view === "blog" && blogId) return html`<${BlogPost} go=${go} id=${blogId} back=${() => go("blogs")} hasPage=${id => !!blogPage(id)}
+  if (view === "article" && blogId) return html`<${BlogArticle} go=${go} id=${blogId} back=${closeArticle} />`;
+  if (view === "blog" && blogId) return html`<${BlogPost} go=${go} id=${blogId} back=${() => go("blogs")} hasPage=${id => !!blogPage(id)} readBlog=${readBlog}
     toPages=${b => { const ex = blogPage(b.id); if (ex) return openPage(ex.id); const np = newPage(null, { make: () => pageFromBlog(b) }); setPages(all => [...all, np]); openPage(np.id); }}
     toJournal=${(b, step) => { setEditing(null); setDraft({ text: step, tags: step ? ["Idea"] : [], blog: { id: b.id, title: b.title } }); setView("journalWrite"); window.scrollTo(0, 0); }} />`;
   if (view === "blogs") return html`<${Blogs} go=${go} open=${id => { setBlogId(id); setView("blog"); window.scrollTo(0, 0); }} />`;
