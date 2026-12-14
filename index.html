@@ -1145,7 +1145,8 @@ const SUBSTACK = {
   "vg-redefine-success": "https://explainitsimply.substack.com/p/redefine-success-each-chapter",
   "jd-forgive-the-mistake": "https://explainitsimply.substack.com/p/forgive-the-mistake-keep-the-person",
   "jd-lead-your-own-way": "https://explainitsimply.substack.com/p/you-dont-need-charisma-to-lead",
-  "jd-make-a-list": "https://explainitsimply.substack.com/p/make-a-list-to-think-clearly"
+  "jd-make-a-list": "https://explainitsimply.substack.com/p/make-a-list-to-think-clearly",
+  "jd-one-bad-season": "https://explainitsimply.substack.com/p/dont-judge-by-one-bad-season"
 };
 /* A scheduled article can be { url, from }: the link appears once the "from" time has passed. */
 const substackUrl = id => { const v = SUBSTACK[id]; if (!v) return null; if (typeof v === "string") return v; return !v.from || Date.now() >= Date.parse(v.from) ? v.url : null; };
