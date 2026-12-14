@@ -1140,7 +1140,8 @@ const SUBSTACK = {
   "vg-turn-up-your-volume": "https://explainitsimply.substack.com/p/turn-up-your-volume",
   "vg-posture-and-hands": "https://explainitsimply.substack.com/p/your-body-speaks-first",
   "vg-keep-a-story-bank": "https://explainitsimply.substack.com/p/keep-a-story-bank",
-  "vg-four-ways-to-listen": "https://explainitsimply.substack.com/p/the-four-ways-to-listen"
+  "vg-four-ways-to-listen": "https://explainitsimply.substack.com/p/the-four-ways-to-listen",
+  "vg-leave-a-mountain": "https://explainitsimply.substack.com/p/leave-them-a-mountain"
 };
 /* A scheduled article can be { url, from }: the link appears once the "from" time has passed. */
 const substackUrl = id => { const v = SUBSTACK[id]; if (!v) return null; if (typeof v === "string") return v; return !v.from || Date.now() >= Date.parse(v.from) ? v.url : null; };
