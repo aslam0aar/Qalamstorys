@@ -1158,7 +1158,8 @@ const SUBSTACK = {
   "hb-four-quarters-of-life": "https://explainitsimply.substack.com/p/plan-your-four-quarters",
   "hb-happy-over-special": "https://explainitsimply.substack.com/p/choose-happy-over-special",
   "hb-practice-before-feeling": "https://explainitsimply.substack.com/p/practice-before-you-feel-it",
-  "hb-progress-beats-arrival": "https://explainitsimply.substack.com/p/progress-beats-arrival"
+  "hb-progress-beats-arrival": "https://explainitsimply.substack.com/p/progress-beats-arrival",
+  "hb-stop-counting": "https://explainitsimply.substack.com/p/stop-counting-everything"
 };
 /* A scheduled article can be { url, from }: the link appears once the "from" time has passed. */
 const substackUrl = id => { const v = SUBSTACK[id]; if (!v) return null; if (typeof v === "string") return v; return !v.from || Date.now() >= Date.parse(v.from) ? v.url : null; };
