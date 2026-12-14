@@ -1131,7 +1131,10 @@ const SUBSTACK = {
   "jr-set-your-sail": "https://explainitsimply.substack.com/p/same-wind-different-sail",
   "jr-start-late-finish-rich": "https://explainitsimply.substack.com/p/start-late-finish-rich",
   "jr-ten-habits-smarter": "https://explainitsimply.substack.com/p/10-habits-that-make-you-smarter",
-  "jr-twelve-micro-habits": "https://explainitsimply.substack.com/p/12-micro-habits-that-quietly-change"
+  "jr-twelve-micro-habits": "https://explainitsimply.substack.com/p/12-micro-habits-that-quietly-change",
+  "cm-99-years-wisdom": "https://explainitsimply.substack.com/p/a-few-basic-tricks",
+  "cm-psychology-of-money": "https://explainitsimply.substack.com/p/your-brain-is-the-real-market",
+  "ml-business-of-storytelling": "https://explainitsimply.substack.com/p/tell-it-like-a-story"
 };
 /* A scheduled article can be { url, from }: the link appears once the "from" time has passed. */
 const substackUrl = id => { const v = SUBSTACK[id]; if (!v) return null; if (typeof v === "string") return v; return !v.from || Date.now() >= Date.parse(v.from) ? v.url : null; };
