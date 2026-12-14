@@ -1155,7 +1155,8 @@ const SUBSTACK = {
   "sy-real-brain-breaks": "https://explainitsimply.substack.com/p/take-a-real-brain-break",
   "sy-say-no-to-good-ideas": "https://explainitsimply.substack.com/p/say-no-to-good-ideas",
   "sy-think-for-yourself": "https://explainitsimply.substack.com/p/dont-let-ai-think-for-you",
-  "hb-four-quarters-of-life": "https://explainitsimply.substack.com/p/plan-your-four-quarters"
+  "hb-four-quarters-of-life": "https://explainitsimply.substack.com/p/plan-your-four-quarters",
+  "hb-happy-over-special": "https://explainitsimply.substack.com/p/choose-happy-over-special"
 };
 /* A scheduled article can be { url, from }: the link appears once the "from" time has passed. */
 const substackUrl = id => { const v = SUBSTACK[id]; if (!v) return null; if (typeof v === "string") return v; return !v.from || Date.now() >= Date.parse(v.from) ? v.url : null; };
