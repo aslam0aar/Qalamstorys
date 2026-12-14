@@ -1136,7 +1136,8 @@ const SUBSTACK = {
   "cm-psychology-of-money": "https://explainitsimply.substack.com/p/your-brain-is-the-real-market",
   "ml-business-of-storytelling": "https://explainitsimply.substack.com/p/tell-it-like-a-story",
   "vg-watch-yourself-speak": "https://explainitsimply.substack.com/p/watch-yourself-speak",
-  "vg-read-aloud-daily": "https://explainitsimply.substack.com/p/read-aloud-to-speak-better"
+  "vg-read-aloud-daily": "https://explainitsimply.substack.com/p/read-aloud-to-speak-better",
+  "vg-turn-up-your-volume": "https://explainitsimply.substack.com/p/turn-up-your-volume"
 };
 /* A scheduled article can be { url, from }: the link appears once the "from" time has passed. */
 const substackUrl = id => { const v = SUBSTACK[id]; if (!v) return null; if (typeof v === "string") return v; return !v.from || Date.now() >= Date.parse(v.from) ? v.url : null; };
