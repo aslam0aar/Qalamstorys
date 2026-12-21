@@ -1142,7 +1142,30 @@ const SUBSTACK = {
   "vg-keep-a-story-bank": "https://explainitsimply.substack.com/p/keep-a-story-bank",
   "vg-four-ways-to-listen": "https://explainitsimply.substack.com/p/the-four-ways-to-listen",
   "vg-leave-a-mountain": "https://explainitsimply.substack.com/p/leave-them-a-mountain",
-  "vg-redefine-success": "https://explainitsimply.substack.com/p/redefine-success-each-chapter"
+  "vg-redefine-success": "https://explainitsimply.substack.com/p/redefine-success-each-chapter",
+  "jd-forgive-the-mistake": "https://explainitsimply.substack.com/p/forgive-the-mistake-keep-the-person",
+  "jd-lead-your-own-way": "https://explainitsimply.substack.com/p/you-dont-need-charisma-to-lead",
+  "jd-make-a-list": "https://explainitsimply.substack.com/p/make-a-list-to-think-clearly",
+  "jd-one-bad-season": "https://explainitsimply.substack.com/p/dont-judge-by-one-bad-season",
+  "jd-time-is-finite": "https://explainitsimply.substack.com/p/spend-your-time-like-its-finite",
+  "jd-work-as-philosophy": "https://explainitsimply.substack.com/p/make-your-work-a-way-of-life",
+  "sy-close-the-tab": "https://explainitsimply.substack.com/p/close-the-tab-before-you-switch",
+  "sy-find-your-everest": "https://explainitsimply.substack.com/p/find-your-everest",
+  "sy-know-your-chronotype": "https://explainitsimply.substack.com/p/work-with-your-body-clock",
+  "sy-real-brain-breaks": "https://explainitsimply.substack.com/p/take-a-real-brain-break",
+  "sy-say-no-to-good-ideas": "https://explainitsimply.substack.com/p/say-no-to-good-ideas",
+  "sy-think-for-yourself": "https://explainitsimply.substack.com/p/dont-let-ai-think-for-you",
+  "hb-four-quarters-of-life": "https://explainitsimply.substack.com/p/plan-your-four-quarters",
+  "hb-happy-over-special": "https://explainitsimply.substack.com/p/choose-happy-over-special",
+  "hb-practice-before-feeling": "https://explainitsimply.substack.com/p/practice-before-you-feel-it",
+  "hb-progress-beats-arrival": "https://explainitsimply.substack.com/p/progress-beats-arrival",
+  "hb-stop-counting": "https://explainitsimply.substack.com/p/stop-counting-everything",
+  "gs-fall-all-the-way": "https://explainitsimply.substack.com/p/fall-in-love-all-the-way",
+  "gs-live-dont-post": "https://explainitsimply.substack.com/p/live-it-dont-post-it",
+  "gs-mastery-slows-time": "https://explainitsimply.substack.com/p/mastery-slows-time-down",
+  "gs-see-the-ordinary": "https://explainitsimply.substack.com/p/see-the-wonder-in-ordinary-things",
+  "gs-setback-to-blessing": "https://explainitsimply.substack.com/p/turn-a-setback-into-a-blessing",
+  "gs-step-outside-human": "https://explainitsimply.substack.com/p/step-outside-the-human-world"
 };
 /* A scheduled article can be { url, from }: the link appears once the "from" time has passed. */
 const substackUrl = id => { const v = SUBSTACK[id]; if (!v) return null; if (typeof v === "string") return v; return !v.from || Date.now() >= Date.parse(v.from) ? v.url : null; };
